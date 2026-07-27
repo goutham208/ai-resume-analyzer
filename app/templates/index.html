@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }}</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="header">
+
+    <div class="header-top">
+
+        <div class="hero">
+
+            <h1>🚀 AI Resume Analyzer</h1>
+
+            <p>
+                Upload your resume, compare it with any job description,
+                and receive AI-powered ATS analysis and resume feedback.
+            </p>
+
+        </div>
+
+        <button id="themeToggle" class="theme-btn">
+            🌙
+        </button>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <section class="card">
+
+        <h2>📄 Upload Resume</h2>
+
+        <input
+            type="file"
+            id="resumeFile"
+            accept=".pdf,.docx">
+
+        <p id="fileName">
+            No file selected
+        </p>
+
+    </section>
+
+    <section class="card">
+
+        <h2>Job Description</h2>
+
+        <textarea
+            id="jobDescription"
+            placeholder="Paste the job description here..."
+            rows="10"></textarea>
+
+    </section>
+
+    <button id="analyzeBtn">
+
+        <span id="buttonText">
+            Analyze Resume
+        </span>
+
+    </button>
+
+    <section id="results">
+
+    <h2>Analysis Results</h2>
+
+    <div class="score-grid">
+
+    <div class="gauge-card">
+
+        <svg class="progress-ring" width="170" height="170">
+
+            <circle
+                class="ring-bg"
+                cx="85"
+                cy="85"
+                r="70">
+            </circle>
+
+            <circle
+                id="atsCircle"
+                class="ring-progress"
+                cx="85"
+                cy="85"
+                r="70">
+            </circle>
+
+        </svg>
+
+        <div class="gauge-value" id="atsScore">
+            0%
+        </div>
+
+        <h3>ATS Score</h3>
+
+    </div>
+
+
+    <div class="gauge-card">
+
+        <svg class="progress-ring" width="170" height="170">
+
+            <circle class="ring-bg"
+                    cx="85"
+                    cy="85"
+                    r="70"></circle>
+
+            <circle id="semanticCircle"
+                    class="ring-progress"
+                    cx="85"
+                    cy="85"
+                    r="70"></circle>
+
+        </svg>
+
+        <div class="gauge-value" id="semanticScore">
+            0%
+        </div>
+
+        <h3>Semantic Match</h3>
+
+    </div>
+
+
+    <div class="gauge-card">
+
+        <svg class="progress-ring"
+             width="170"
+             height="170">
+
+            <circle
+                class="ring-bg"
+                cx="85"
+                cy="85"
+                r="70"></circle>
+
+            <circle
+                id="tfidfCircle"
+                class="ring-progress"
+                cx="85"
+                cy="85"
+                r="70"></circle>
+
+        </svg>
+
+        <div class="gauge-value"
+             id="tfidfScore">
+            0%
+        </div>
+
+        <h3>TF-IDF Match</h3>
+
+    </div>
+
+</div>
+
+    <div class="result-card">
+        <h3>Matched Skills</h3>
+        <div id="matchedSkills"></div>
+    </div>
+
+    <div class="result-card">
+        <h3>Missing Skills</h3>
+        <div id="missingSkills"></div>
+    </div>
+
+    <div class="result-card">
+        <h3>Extra Skills</h3>
+        <div id="extraSkills"></div>
+    </div>
+
+    <div class="result-card">
+
+        <div class="review-header">
+
+            <h3>AI Resume Review</h3>
+
+            <button id="copyReviewBtn" class="copy-btn">
+                📋 Copy
+            </button>
+
+        </div>
+
+        <p id="aiReview"></p>
+
+    </div>
+
+    <div class="download-section">
+
+        <button id="downloadPdfBtn" class="download-btn">
+
+            📥 Download Report
+
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="/static/js/app.js"></script>>
+
+</body>
+</html>

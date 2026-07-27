@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -18,7 +19,7 @@ app = FastAPI(
 # Register API Routers
 app.include_router(analyze_router)
 
-# Static Files
+# Serve Static Files
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
 # HTML Templates
@@ -32,15 +33,19 @@ async def startup_event():
     logger.info("===================================")
 
 
-@app.get("/")
-async def root():
-    return {
-        "application": settings.APP_NAME,
-        "version": settings.APP_VERSION,
-        "status": "Running Successfully"
-    }
+# Home Page
+@app.get("/", response_class=HTMLResponse)
+async def home(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={
+            "app_name": settings.APP_NAME,
+        },
+    )
 
 
+# Health Check
 @app.get("/health")
 async def health():
     return {
